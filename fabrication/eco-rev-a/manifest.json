@@ -11,7 +11,8 @@
   "artifacts_sha256": {
     "fabrication/eco-rev-a/RESOL_VBus_ECO_RevA_Gerbers.zip": "fcb5a4e7e766203e76d35e83a3545b81caf9228cc7c6a5741f5ea122477eae8a",
     "fabrication/eco-rev-a/cpl.csv": "f886e225d51ec72d00cedc100565405df5ccc66d56f0f554968797267a266ebf",
-    "hardware/eco-rev-a/BOM.csv": "bb55db3811e83b16a44097786575ef64f715be4ef82bb80e2309f7a940d8bb99"
+    "hardware/eco-rev-a/BOM.csv": "bb55db3811e83b16a44097786575ef64f715be4ef82bb80e2309f7a940d8bb99",
+    "fabrication/eco-rev-a/bom.csv": "9ac83e5103966ccd66dfa433be069ae68cf6156eaeeff06b8f02c817068436ad"
   },
   "gerber_archive_members": {
     "RESOL_VBus_ECO_RevA-B_Cu.gbl": {

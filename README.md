@@ -4,68 +4,39 @@ I designed this board to connect my **RESOL DeltaSol CS Plus** solar controller 
 ESPHome and Home Assistant, with hardware for both receiving and transmitting
 VBus messages.
 
-Both versions use a socketed **LOLIN D1 mini or S3 Mini**, a 5 V supply and the same RX/TX firmware pin mapping. Choose the board by how the controller and ESP must be grounded.
+## Choose your board
 
-| | Isolated (Rev E design files) | ECO Rev A |
+**Choose isolated Rev E** if the grounding of the controller or USB-connected PC is unknown. Its isolated converter and digital isolator keep the ESP and VBus grounds separate. Both the LOLIN D1 mini and S3 Mini worked on the hand-corrected Rev D. The S3 Mini operated for weeks with a DeltaSol CS Plus.
+
+**Choose ECO Rev A** when the installation allows the USB ground, external supply ground and rectifier negative to be joined. It uses 26 surface-mount parts instead of 35. Its schematic and PCB passed KiCad checks. Field testing is pending.
+
+**Power and wiring for both boards:** use **USB or external 5 V**, one source at a time. Label the identical JST XH plugs before connecting them. **J1 = power** (pin 1 GND, pin 2 +5 V). **J2 = the controller’s low-voltage VBus**.
+
+| Build step | Isolated Rev E | ECO Rev A |
 |---|---|---|
-| Power and UART | RECOM isolated DC/DC, bus-side regulator and digital isolator | Receiver and TX logic run from the module’s 3.3 V rail |
-| Grounding | ESP/USB ground is separated from the VBus circuit | USB, J1 ground and the negative output of the VBus bridge are connected |
-| Assembly | 35 SMT components | 26 SMT components |
-| Test status | D1 mini and S3 Mini tested on reworked Rev D; S3 Mini in service for weeks on a DeltaSol CS Plus | CAD checks passed; first assembled-board and field tests are pending |
-| KiCad and schematic | [Project](hardware/rev-e/Resol_VBus_RevE.kicad_pro) · [PDF](docs/schematic.pdf) | [Project](hardware/eco-rev-a/RESOL_VBus_ECO_RevA.kicad_pro) · [PDF](hardware/eco-rev-a/RESOL_VBus_ECO_RevA.pdf) |
-| Fabrication | [Gerber ZIP](fabrication/Resol_VBus_RevE_Gerbers.zip) · [BOM](fabrication/bom.csv) · [CPL](fabrication/cpl.csv) | [Gerber + stencil ZIP](fabrication/eco-rev-a/RESOL_VBus_ECO_RevA_Gerbers.zip) · [BOM](hardware/eco-rev-a/BOM.csv) · [CPL](fabrication/eco-rev-a/cpl.csv) |
+| 1. Order the current board | [PCB, parts and placement](docs/fabrication.md) | [PCB, stencil, parts and placement](fabrication/eco-rev-a/README.md) |
+| 2. Assemble and measure | [Assembly and first power](docs/assembly.md) | [Assembly and first power](hardware/eco-rev-a/README.md#assembly-and-first-power) |
+| 3. Read the controller | [First telemetry with ESPHome](docs/first-telemetry.md) | [First telemetry with ESPHome](docs/first-telemetry.md) |
+| Inspect the design | [Schematic PDF](docs/schematic.pdf) · [KiCad and rear view](hardware/rev-e/README.md) | [Schematic PDF](hardware/eco-rev-a/RESOL_VBus_ECO_RevA.pdf) · [KiCad and rear view](hardware/eco-rev-a/README.md) |
 
-Choose the isolated board when the grounding of the controller or a USB-connected PC is unknown. Choose ECO when a common ground is acceptable. On both boards, power from **J1 or USB, one source at a time**. J1 and J2 use identical connectors; label the power and VBus cables.
+| Isolated Rev E | ECO Rev A |
+|---|---|
+| ![Isolated interface with separate ESP and bus grounds](docs/images/iso-3d.png) | ![ECO interface with common ground](docs/images/eco-3d.png) |
 
-| KiCad 3D view | Isolated Rev E | ECO Rev A |
-|---|---|---|
-| Front | ![Rev E front showing the isolated converter and UART isolator](docs/images/iso-3d.png) | ![ECO Rev A front showing the receiver, transmitter and common-ground marking](docs/images/eco-3d.png) |
-| Back | ![Rev E back showing separate VBus and MCU ground areas](docs/images/iso-3d-back.png) | ![ECO Rev A back with the common-ground marking](docs/images/eco-3d-back.png) |
+## Controller and firmware
 
-The photograph below shows the earlier isolated prototype used in the installation.
+The field installation used a DeltaSol CS Plus running firmware 1.11 and approximately 20 cm of VBus cable. The photograph shows the reworked Rev D. The [validation record](docs/validation.md) distinguishes those field results from checks on the published artwork.
 
-<img src="docs/images/assembled-prototype.jpg" alt="Assembled isolated prototype connected to the solar controller" width="600">
+<img src="docs/images/assembled-prototype.jpg" alt="Hand-reworked isolated Rev D connected to the solar controller" width="600">
 
-## Build notes
+Both boards use a 9600 baud, 8N1, non-inverted UART.
 
-- **Isolated:** [prototype release](https://github.com/labodj/resol-vbus-interface/releases/tag/rev-e-prototype-1), [fabrication](docs/fabrication.md), [assembly](docs/assembly.md) and [circuit description](docs/circuit.md).
-- **ECO:** [fabrication package and checks](fabrication/eco-rev-a/README.md), [wiring and first power-up](hardware/eco-rev-a/README.md).
+| Module | RX GPIO | TX GPIO for transmit-capable firmware |
+|---|---:|---:|
+| LOLIN D1 mini v4.0.0 (ESP8266) | 13 | 12 |
+| LOLIN S3 Mini v1.0.0 | 11 | 13 |
 
-## Rev E at a glance
-
-- Two layers, **64 x 50 mm**, with SMD parts on the front.
-- Isolated power, RX and TX, independent of the VBus supply level.
-- TX stays off during startup and low isolated-supply voltage.
-- Replaceable ESP module and accessible test points.
-- JST XH **B2B-XH-A, 2.50 mm** connectors for both external power and VBus.
-- TS391RIYLT receiver with hysteresis and input filtering.
-
-**J1 is the 5 V input; J2 is VBus.** The connectors are identical, so label the
-cables. Use either USB power or external 5 V, **never both at once**. Keep
-`GND` and `GND_ISO` separate. This is a low-voltage interface, not a mains input.
-
-## Field experience
-
-The target controller is a DeltaSol CS Plus running firmware 1.11, with an
-approximately 20 cm VBus cable.
-
-The photographed board is the isolated Rev D with the comparator wiring corrected by hand. Both modules worked on this board. The [validation record](docs/validation.md) describes the correction in the later isolated layouts and the checks on the published Rev E files.
-
-
-## Firmware
-
-VBus uses UART at **9600 baud, 8N1, non-inverted**. TX must idle HIGH; driving it
-LOW enables the bus sink once the bus-side supervisor releases the TX inhibit. Firmware must wait
-for a bus grant before transmitting.
-
-| Module | RX GPIO | TX GPIO | Observed on reworked Rev D |
-|---|---:|---:|---|
-| LOLIN D1 mini v4.0.0 (ESP8266) | 13 | 12 | Tested and working |
-| LOLIN S3 Mini v1.0.0 | 11 | 13 | In service for weeks |
-
-I am developing the ESPHome TX support separately. This repository contains
-the hardware, not a ready-to-flash firmware image. It does not imply that the
-standard ESPHome VBus component already supports transmitting settings.
+The [ESPHome examples](docs/first-telemetry.md) receive telemetry. Transmission requires firmware that holds TX HIGH at idle and waits for a VBus grant. The [circuit guide](docs/circuit.md#transmit-path) explains the hardware inhibit and bus sink.
 
 ## Editing the design
 
@@ -75,6 +46,10 @@ included; a missing model affects the 3D view only. See [third-party notices](TH
 
 The [maintenance notes](docs/manual-review.md) explain test-point exclusions
 and the checks to run after changes.
+
+## Historical files
+
+The [October isolated prototype release](https://github.com/labodj/resol-vbus-interface/releases/tag/rev-e-prototype-1) preserves the earlier Rev E artwork. Use the order links above for the current layouts.
 
 ## Citation
 

@@ -1,0 +1,25 @@
+esphome:
+  name: vbus-rx-s3-mini
+
+esp32:
+  board: lolin_s3_mini
+
+logger:
+
+uart:
+  rx_pin: GPIO11
+  baud_rate: 9600
+
+vbus:
+
+sensor:
+  - platform: vbus
+    model: deltasol_cs_plus
+    temperature_1:
+      name: "VBus temperature 1"
+      on_value:
+        then:
+          - logger.log:
+              level: INFO
+              format: "VBus temperature 1 = %.1f °C"
+              args: [ 'x' ]

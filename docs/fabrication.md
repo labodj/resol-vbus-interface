@@ -1,6 +1,14 @@
 # Fabricating Rev E
 
-Download the [current Rev E Gerber ZIP](../fabrication/Resol_VBus_RevE_Gerbers.zip) for the layout shown in this repository. The tagged prototype release preserves the earlier artwork. It contains seven Gerber layers (front/back copper, front/back solder
+| Order item | Isolated Rev E |
+|---|---|
+| PCB | [Download the current Rev E Gerbers and drills](../fabrication/Resol_VBus_RevE_2026-11-23_Gerbers.zip) |
+| Stencil | No solder-paste layer in this package. For a stencil, plot F.Paste from the matching [Rev E project](../hardware/rev-e/Resol_VBus_RevE.kicad_pro). |
+| Components | [Grouped purchasing BOM for one board](../fabrication/bom.csv) |
+| Placement | [35 top-side SMT positions](../fabrication/cpl.csv) |
+| Buy separately | Two 1×8 female sockets (2.54 mm), module headers if needed, two XHP-2 cable housings with matching contacts, four M2 fixings and spacers |
+
+The ZIP contains seven Gerber layers (front/back copper, front/back solder
 mask, front/back silkscreen and Edge.Cuts), plated/non-plated Excellon drill
 files and a Gerber job file. The NPTH file is valid and empty: the current
 mounting holes and connectors use plated holes.
@@ -21,16 +29,16 @@ preview, board outline and mounting holes at the fabricator.
 
 ## Assembly files
 
-`bom.csv` gives fitted quantities for one board: 35 SMD parts, two JST
+The [grouped parts list](../fabrication/bom.csv) gives fitted quantities for one board: 35 SMD parts, two JST
 B2B-XH-A connectors and one module position. Female module sockets and mounting
-hardware are additional assembly items described in `assembly.md`.
-`cpl.csv` is native KiCad CSV filtered to 35 SMT parts; J1/J2/U7 and all bare test
+hardware are additional assembly items described in the [assembly guide](assembly.md).
+The [SMT placement list](../fabrication/cpl.csv) is native KiCad CSV filtered to 35 SMT parts; J1/J2/U7 and all bare test
 pads are excluded. The format is not a promise that a particular assembly
 service accepts the column names or rotations without conversion and preview.
 
 The board is intended for manual assembly. J1 is 5 V power; J2 is VBus despite
 using the same keyed connector. Use USB or external power, never both together.
-Follow `assembly.md` before connecting a controller.
+Follow the [assembly and measurement procedure](assembly.md) before connecting a controller.
 
 ## Validation boundary
 

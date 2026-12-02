@@ -1,6 +1,6 @@
 # RESOL VBus ECO Rev A
 
-Dedicated, non-isolated VBus RX/TX interface derived from the Rev F ECO circuit. Open [the KiCad project](RESOL_VBus_ECO_RevA.kicad_pro) to work on this board. The isolated interface has its own [Rev E project](../rev-e/Resol_VBus_RevE.kicad_pro).
+Dedicated, non-isolated VBus RX/TX interface for systems with a shared ground. Open [the KiCad project](RESOL_VBus_ECO_RevA.kicad_pro) to work on this board. The isolated interface has its own [Rev E project](../rev-e/Resol_VBus_RevE.kicad_pro).
 
 Only the isolated prototype has been tested in the field. ECO Rev A has passed electrical and layout checks in KiCad; operation with a physical controller still needs verification.
 
@@ -24,9 +24,23 @@ Power the board from either J1 or the module USB connector, one at a time. The m
 
 The bridge negative, module ground, J1 ground and USB ground are common. Check the controller and USB grounding before combining them. Use a floating supply for initial VBus testing. The isolated Rev E is the appropriate choice when the installation's grounding is unknown.
 
-## First prototype
+## Assembly and first power
 
-Confirm the socket orientation before fitting the module. Check for a supply short with power removed. First power from a current-limited 5 V supply, with USB and VBus disconnected. Measure +5 V at TP7 and module 3.3 V at TP8, using TP9 as ground. Check supervisor release and confirm that TP5 (the sink MOSFET gate) stays near 0 V at idle before connecting to a controller. TP4 monitors the comparator output, and TP6 monitors the rectified VBus voltage. Verify reception before enabling transmission. Physical qualification of the dedicated ECO board is pending.
+1. Fit the front SMD components first. Check pin 1 on U3 (TS391RIYLT) and the orientation of the BAT54S pairs at D2 and D3.
+2. Fit C13 before the two 1×8 sockets. Solder J1/J2 and the sockets, then check polarity and check for a supply short with power removed.
+3. Fit one module in the marked orientation. Leave USB and J2 disconnected. Apply current-limited 5 V at J1. Stop if the supply limits unexpectedly or a rail is wrong.
+
+Use **TP9 (GND)** for the meter’s black lead throughout. These are nominal readings with J2 disconnected.
+
+| Red lead | Expected | What it checks |
+|---|---|---|
+| TP7 | About 5 V | External power reaches the carrier |
+| TP8 | About 3.3 V | Module regulator powers the receiver and logic |
+| U5 pin 2 (also R9 pad 2) | Near 3.3 V after the startup delay | Supervisor has released the transmit inhibit |
+| TP4 | LOW | Receiver is idle with no bus |
+| TP5 | Near 0 V with TX idle HIGH | Sink MOSFET is off |
+
+TP6 exposes the rectified bus voltage once J2 is connected. With grounding checked and idle readings correct, follow the [receive-only telemetry procedure](../../docs/first-telemetry.md).
 
 ## CAD verification
 

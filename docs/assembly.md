@@ -1,11 +1,8 @@
 # Assembly and first power-up
 
-**Use ST TS391RIYLT for U3:** pin 1 is RX_REF and pin 4 is RX_ISO.
-Revision metadata and test-point exclusions are verified; the [maintenance notes](manual-review.md) cover future changes and exports.
-The procedure below is a first-power plan for a future assembled Rev E, not a
-record that Rev E hardware has already passed physical tests.
+For the isolated Rev E. For the common-ground board use the [ECO assembly guide](../hardware/eco-rev-a/README.md#assembly-and-first-power).
 
-Use the BOM exported from the released schematic for **one board**. Distributor
+Use the [parts list](../fabrication/bom.csv) for **one board**. Distributor
 minimum order quantities are purchasing constraints, not the quantity to solder.
 Connector, socket, mounting hardware and module choices must match the actual
 footprints. Test points and mounting holes are PCB features, not purchased parts.
@@ -20,12 +17,6 @@ Use matching XHP-2 cable housings and appropriate XH contacts. J1 carries extern
 5 V (pin 1 GND, pin 2 +5 V); J2 carries VBus (pin 1 VBUS_B, pin 2 VBUS_A).
 Label both cables: these identical housings do not prevent exchanging the two
 connections. VBus polarity independence does not make J2 a 5 V power input.
-
-`fabrication/cpl.csv` contains exactly the 35 SMT component positions. TP1–TP9,
-J1/J2 and U7 are excluded by the export filter, using the matching IPC-2581 SMT
-inventory. TP1–TP9 are now also excluded natively in both schematic and PCB.
-The unfiltered native export contains 38 positions (35 SMT plus J1/J2/U7), so
-continue using the filtered file for SMT-only assembly.
 
 ## Assembly
 
@@ -82,7 +73,7 @@ for an incorrect comparator pinout by changing UART inversion.
 ## Controller connection
 
 After the preceding checks, connect J2 to the controller's designated VBus
-terminals, following its manual. Start with firmware that only receives. Verify
+terminals, following its manual. Start with firmware that only receives. Follow the [first telemetry guide](first-telemetry.md) to verify
 valid telemetry and continuing controller operation. Enable TX only with bus
 arbitration and a known read command for the specific controller. Do not change
 regulation settings as part of a wiring test.

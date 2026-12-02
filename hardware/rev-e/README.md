@@ -8,6 +8,6 @@ Both the D1 mini and the S3 Mini worked on the isolated Rev D after the comparat
 |---|---|
 | ![Front of the isolated Rev E carrier](../../docs/images/iso-3d.png) | ![Back of the isolated Rev E carrier](../../docs/images/iso-3d-back.png) |
 
-[KiCad project](Resol_VBus_RevE.kicad_pro) · [Schematic](../../docs/schematic.pdf) · [Fabrication files](../../docs/fabrication.md) · [Assembly guide](../../docs/assembly.md)
+[KiCad project](Resol_VBus_RevE.kicad_pro) · [Schematic](../../docs/schematic.pdf) · [Fabrication files](../../docs/fabrication.md) · [Assembly guide](../../docs/assembly.md) · [How power, RX and TX work](../../docs/circuit.md)
 
 The [ECO Rev A](../eco-rev-a/README.md) uses the module’s 3.3 V supply and a shared ground. It has its own fabrication package and is awaiting hardware testing.

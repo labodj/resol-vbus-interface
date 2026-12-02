@@ -1,0 +1,25 @@
+esphome:
+  name: vbus-rx-d1-mini
+
+esp8266:
+  board: d1_mini
+
+logger:
+
+uart:
+  rx_pin: GPIO13
+  baud_rate: 9600
+
+vbus:
+
+sensor:
+  - platform: vbus
+    model: deltasol_cs_plus
+    temperature_1:
+      name: "VBus temperature 1"
+      on_value:
+        then:
+          - logger.log:
+              level: INFO
+              format: "VBus temperature 1 = %.1f °C"
+              args: [ 'x' ]

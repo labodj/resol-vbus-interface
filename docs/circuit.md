@@ -31,7 +31,7 @@ the result to the module RX pin. The nominal reference is about 0.623 V at a
 3.3 V isolated supply. Nominal comparator thresholds at `VBUS_RECT` are around
 2.0–2.3 V; these are calculated values, not measured VBus waveform limits.
 
-The TS391RIYLT **R variant** pin assignment is mandatory; see the erratum.
+The TS391RIYLT **R variant** pin assignment is mandatory; see the [U3 pin assignment and regression check](validation.md#checks-completed-on-18-october-2026).
 An input above the supply is not by itself evidence of valid operation: the ST
 common-mode conditions still apply. The reference input remains in range in the
 intended circuit. Most published precision and delay limits are specified at

@@ -7,9 +7,7 @@ after the comparator wiring was corrected by hand. As of 23 November 2026,
 the S3 Mini had been operating for weeks with a DeltaSol CS Plus.
 
 The published isolated PCB is labelled Rev E and includes the corrected U3
-connections listed below. The owner also identifies the isolated Rev F layout
-as incorporating the same Rev D rework. The physical test unit was the
-reworked Rev D. The common-ground ECO Rev A has passed CAD checks and has
+connections listed below. The reworked Rev D was the physical test unit. The common-ground ECO Rev A has passed CAD checks and has
 no reported field test.
 
 ## Checks completed on 18 October 2026
@@ -42,13 +40,14 @@ schematic have been visually checked.
 From the repository root, with Python 3 and KiCad 10 installed:
 
 ```sh
-python scripts/check_hardware.py
+python scripts/check_hardware.py --board isolated
+python scripts/check_hardware.py --board eco
 python -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
 The hardware check exports a fresh netlist and runs ERC and DRC, including
 schematic/PCB matching and zone refill for the check. It writes results to
-`build/checks/` without changing the design files.
+`build/checks/` for isolated Rev E (the default) and `build/checks/eco/` for ECO Rev A. The report names the board and project. Each variant checks its own power domains, critical pins and parts.
 
 To rebuild the SMT-only placement file, export native positions and IPC-2581
 from the same saved board, then run:
@@ -72,3 +71,7 @@ records file sizes and SHA-256 hashes.
 The installation demonstrates module operation with a short VBus cable.
 Thermal limits, RF range, EMC, long cables and fit in other enclosures remain uncharacterized.
 The complete board has no certified safety-isolation rating.
+
+## Revision history
+
+The later isolated Rev F design also incorporated the hand-wired Rev D correction. The orderable layouts in this repository are isolated Rev E and common-ground ECO Rev A.
